@@ -1,0 +1,58 @@
+name: Windows build
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+      - name: Test and build
+        shell: pwsh
+        run: .\build.ps1
+      - name: Verify packaged executable
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath '.\Best Release\ClipboardRelay.exe' -ArgumentList '--smoke-test' -PassThru
+          if (-not $p.WaitForExit(90000)) {
+            $p.Kill($true)
+            throw 'Packaged smoke test timed out'
+          }
+          if ($p.ExitCode -ne 0) { throw "Packaged smoke test failed: $($p.ExitCode)" }
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClipboardRelay-Windows
+          path: |
+            Best Release/ClipboardRelay.exe
+            Best Release/START HERE.txt
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ClipboardRelay-Windows
+          path: release-assets
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: gh release create "$env:RELEASE_TAG" "release-assets/ClipboardRelay.exe" "release-assets/START HERE.txt" --verify-tag --generate-notes
