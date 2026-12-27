@@ -1,0 +1,18 @@
+CLIPBOARD RELAY QUICK START
+
+1. Start ClipboardRelay.exe on Windows.
+2. Connect PC and phone to the same NetBird network, or choose a trusted LAN address in Network. NetBird mode uses HTTPS. LAN HTTP is unencrypted.
+3. Tick Make as default to remember the address.
+4. For NetBird, export the public HTTPS certificate for the phone. Verify its SHA-256 fingerprint on the PC before trusting it. Never share private keys.
+5. Install and trust the certificate on the phone using its certificate settings. On iPhone, check Settings > General > VPN & Device Management and Certificate Trust Settings.
+6. Click Pair phone. Scan the QR code or open the displayed address and enter the PIN.
+7. Use Send Now or explicitly enable Auto sync. Tap Copy on the phone. Send to PC writes text to the PC clipboard.
+
+Auto sync starts off each time and may share secrets when enabled. Remember this phone allows reconnection for up to 30 days. Revoke access in Trusted devices. Pause / revoke invalidates sessions.
+
+For password login, set a password on the PC and use Log in with password on the phone. Use trusted HTTPS for sensitive data.
+Close the window to minimize to the tray. Use the tray menu to exit.
+
+Other private VPNs can be configured manually with --host, --cert and --key. Never expose the relay to the public internet. Restrict access using VPN policies and Windows Firewall.
+
+Only text is supported. Phone browsers cannot silently sync in the background.
