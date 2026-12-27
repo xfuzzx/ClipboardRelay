@@ -1,0 +1,24 @@
+BUILD AND VERIFY
+
+Use Windows and Python 3.14. In PowerShell, from the project directory:
+
+  py -3.14 -m venv .venv
+  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+  .\build.ps1
+
+Alternatively, create the environment with uv:
+
+  uv venv --python 3.14 .venv
+  uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+  .\build.ps1
+
+Output is Best Release\ClipboardRelay.exe. The script runs unit tests and the source smoke test.
+
+To check the packaged executable:
+
+  $p = Start-Process '.\Best Release\ClipboardRelay.exe' -ArgumentList '--smoke-test' -Wait -PassThru
+  $p.ExitCode
+
+An exit code of 0 indicates success. Test pairing, copy, send, revoke and network disconnection on your own devices before distributing a build.
+
+The GitHub workflow builds on Windows when manually run or tagged v*.
