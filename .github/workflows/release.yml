@@ -49,10 +49,17 @@ jobs:
         with:
           name: ClipboardRelay-Windows
           path: release-assets
-      - name: Create release
+      - name: Attach verified build to release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RELEASE_TAG: ${{ github.ref_name }}
-        run: gh release create "$env:RELEASE_TAG" "release-assets/ClipboardRelay.exe" "release-assets/START HERE.txt" --verify-tag --generate-notes
+        run: |
+          gh release view "$env:RELEASE_TAG" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload "$env:RELEASE_TAG" "release-assets/ClipboardRelay.exe" "release-assets/START HERE.txt" --clobber
+          } else {
+            gh release create "$env:RELEASE_TAG" "release-assets/ClipboardRelay.exe" "release-assets/START HERE.txt" --verify-tag --generate-notes
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed' }
