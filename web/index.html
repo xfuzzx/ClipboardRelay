@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#666662">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css"><script src="/qr.js" defer></script><script src="/app.js" defer></script><title>Clipboard Relay</title></head>
+<body><main><h1>Clipboard Relay</h1><p id="status" role="status">Pair with your PC</p>
+<section id="pair"><button id="scan" type="button">Scan PC QR code</button>
+<video id="preview" playsinline muted hidden></video><button id="stopscan" type="button" hidden>Stop camera</button>
+<button id="photo" type="button">Take QR photo</button><input id="qrfile" type="file" accept="image/*" capture="environment" hidden>
+<p id="scanhelp" class="note">Scan the QR code shown on your PC. You can also use the iPhone Camera app, or enter the PIN below.</p>
+<form id="pairform"><div id="pinfields"><label for="pin">PIN shown on PC</label><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required></div>
+<div id="passwordfields" hidden><label for="password">Login password</label>
+<input id="password" type="password" autocomplete="current-password" maxlength="256">
+<p class="note">Use trusted HTTPS or Tailscale to protect your password in transit.</p></div>
+<label class="remember"><input id="remember" type="checkbox"> Remember this phone for 30 days</label>
+<label for="devname">Device name</label><input id="devname" value="My phone" maxlength="48">
+<button id="submitpair">Pair</button></form><button id="logintoggle" type="button">Log in with password</button></section>
+<section id="connected" hidden><form id="sendform"><label for="message">Send text to PC</label><textarea id="message" rows="3" maxlength="65536" placeholder="Paste or type here"></textarea><button>Send to PC</button></form>
+<h2>Recent clipboard</h2><div id="items"></div><button id="forget">Disconnect</button></section>
+<p class="note">Your browser copies only when you tap Copy. Keep this page open to receive updates.</p>
+</main></body></html>
